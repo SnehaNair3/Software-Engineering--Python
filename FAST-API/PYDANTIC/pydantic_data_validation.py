@@ -1,14 +1,16 @@
-from pydantic import BaseModel, EmailStr, AnyUrl
-from typing import List,Dict,Optional
+from pydantic import BaseModel, EmailStr, AnyUrl, Field
+from typing import List,Dict,Optional, Annotated
 
 class Patient(BaseModel):
-    name : str
+    # name : str = Field(max_length=50)
+    name: Annotated[str,Field(max_length=50,title='Name of the Patient',description='Give the name of the patient in less than 50 chars',example=['Nitish','Amit'])]
     email : EmailStr
     linkedin_url :  AnyUrl
-    age : int
-    weight  : float
-    married : bool = False
-    allergies : Optional[List[str]] = None
+    age : int = Field(gt=0,lt=120)
+    weight  : Annotated[float,Field(gt=0,strict=True)]
+    # married : bool = False
+    married: Annotated[bool,Field(default=None,description='Is the patient married or not')]
+    allergies : Annotated[Optional[List[str]], Field(default=None,max_length=5)]
     contact_details : Dict[str,str]
 
 
