@@ -46,7 +46,7 @@ class PatientUpdate(BaseModel):
     weight: Annotated[Optional[float],Field(default=None,gt=0)]
 
 # id is taken as a path parameter, so it does nt come in request body.
-# bmi and verdict are computedf ields, so didnt include here.
+# bmi and verdict are computed fields, so didnt include here.
 
 # helper function to load data from json
 def load_data():
@@ -77,7 +77,7 @@ def view():
 
     return data
 
-
+# Path parameter
 @app.get("/patient/{patient_id}")
 def view_patient(patient_id : str=Path(...,description='ID of the patient in the DB',examples='P001')):
     # load all the patients
@@ -87,7 +87,7 @@ def view_patient(patient_id : str=Path(...,description='ID of the patient in the
         return data[patient_id]
     raise HTTPException(status_code=404, detail='Patient not found')
 
-
+# Query Parameter
 @app.get('/sort')
 def sort_patients(sort_by: str = Query(...,description='Sort on the basis of height,weight or bmi'), order: str = Query('asc', description='Sort in ascending or descending order')):
     valid_fields=['height','weight','bmi']
